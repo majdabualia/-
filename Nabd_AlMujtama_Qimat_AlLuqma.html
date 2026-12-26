@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نبض المجتمع: قيمة اللقمة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0F223D;
+            --navy-light: #1E3A5F;
+            --gold: #D4A038;
+            --gold-hover: #b88728;
+            --teal: #1A7F72;
+            --bg: #F4F7FA;
+            --white: #FFFFFF;
+            --text: #1C2430;
+            --muted: #5F6C7E;
+            --border: #DCE2EA;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.7; }
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 3.5rem 1.5rem 3rem;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(212, 160, 56, 0.2);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        header h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.6rem; }
+        header p { max-width: 720px; margin: 0 auto 1.5rem; font-size: 1.1rem; color: #DCE6F2; }
+        .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 0.75rem 1.6rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.15s, background 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-gold { background: var(--gold); color: var(--navy); }
+        .btn-gold:hover { background: var(--gold-hover); color: var(--white); }
+        .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .container { max-width: 1050px; margin: 0 auto; padding: 2.5rem 1.2rem; }
+        section { margin-bottom: 3rem; }
+        .sec-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 1.2rem;
+            border-right: 5px solid var(--gold);
+            padding-right: 0.8rem;
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(15, 34, 61, 0.05);
+        }
+        .card h3 { color: var(--navy); margin-bottom: 0.6rem; font-size: 1.2rem; }
+        .tag-safe { color: #B42318; font-weight: 700; }
+        .tag-qual { color: var(--teal); font-weight: 700; }
+        /* Calculator */
+        .calc-box {
+            background: var(--white);
+            border: 2px solid var(--navy);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(15, 34, 61, 0.08);
+        }
+        .calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+        label { display: block; font-weight: 700; margin-bottom: 0.4rem; color: var(--navy); }
+        input[type="number"] {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .result-box {
+            background: #EFF5FB;
+            border-right: 5px solid var(--teal);
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-top: 1.2rem;
+            display: none;
+        }
+        .result-box strong { color: var(--navy); font-size: 1.25rem; }
+        /* Interactive Pledge */
+        .pledge-item { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; cursor: pointer; }
+        .pledge-item input { width: 18px; height: 18px; accent-color: var(--teal); }
+        .pledge-msg { margin-top: 1rem; font-weight: 700; color: var(--teal); display: none; }
+        /* Team */
+        .team-list { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .member {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .member.lead { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+        footer {
+            background: var(--navy);
+            color: #DCE6F2;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">مبادرة تطوعية — الصحة العامة والتغذية</div>
+    <h1>نبض المجتمع: قيمة اللقمة</h1>
+    <p>مبادرة شبابية للحد من هدر الغذاء وتعزيز الأمن الغذائي في الجامعة والمنزل عبر التوعية العملية والأدوات الرقمية.</p>
+    <div class="btn-group">
+        <a href="#calculator" class="btn btn-gold">جرّب حاسبة الهدر</a>
+        <a href="#pledge" class="btn btn-outline">وقّع تعهّد 5 أيام</a>
+        <!-- استبدل الرابط برابط استبيان Google Forms الخاص بإيمان -->
+        <a href="#survey" class="btn btn-outline">الاستبيان القبلي / البعدي</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- 1. Calculator -->
+    <section id="calculator">
+        <h2 class="sec-title">حاسبة هدر الغذاء السريعة</h2>
+        <div class="calc-box">
+            <div class="calc-row">
+                <div>
+                    <label for="meals">كم وجبة/صحن تقريباً يُرمى أسبوعياً؟</label>
+                    <input type="number" id="meals" min="0" value="3">
+                </div>
+                <div>
+                    <label for="cost">متوسط تكلفة الوجبة الواحدة (بالدينار الأردني):</label>
+                    <input type="number" id="cost" min="0" step="0.5" value="2">
+                </div>
+            </div>
+            <button class="btn btn-gold" onclick="calculateWaste()">احسب الأثر السنوي</button>
+            <div id="result" class="result-box"></div>
+        </div>
+    </section>
+
+    <!-- 2. Dates & Smart Fridge -->
+    <section>
+        <h2 class="sec-title">الفرق بين تاريخين & دليل الثلاجة الذكية</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>الفرق بين تاريخين</h3>
+                <p><span class="tag-safe">• يُستهلك قبل (Use By):</span> يتعلق بـ <strong>سلامة الغذاء</strong>؛ لا تتناول المنتج بعد هذا التاريخ.</p>
+                <p style="margin-top:0.6rem;"><span class="tag-qual">• أفضل قبل (Best Before):</span> يتعلق بـ <strong>الجودة والنكهة</strong>؛ غالباً يبقى صالحاً للأكل إذا لم تظهر علامات تلف.</p>
+            </div>
+            <div class="card">
+                <h3>دليل الثلاجة الذكية</h3>
+                <p>• <strong>الرف العلوي:</strong> الأطعمة الجاهزة وبقايا الطعام المحفوظة في علب محكمة.</p>
+                <p>• <strong>الرف الأوسط والسفلي:</strong> الألبان واللحوم النيئة (أسفل) لمنع التلوث المتقاطع.</p>
+                <p>• <strong>الأدراج:</strong> الخضار والفواكه مع فصل الأنواع الحساسة.</p>
+            </div>
+            <div class="card">
+                <h3>بقايا بنكهة جديدة</h3>
+                <p>• <strong>الخبز البائت:</strong> قطّعه وحمّصه بالفرن مع زيت زيتون وزعتر لسلطة أو سناك.</p>
+                <p>• <strong>الأرز المطبوخ:</strong> قلّبه سريعاً مع خضار وبيضة على نار هادئة.</p>
+                <p>• <strong>الخضار الذابلة:</strong> مثالية للشوربات السريعة أو مرق الطبخ.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Challenge Pledge -->
+    <section id="pledge">
+        <h2 class="sec-title">تحدي «صحن بلا هدر» (5 أيام)</h2>
+        <div class="card">
+            <p style="margin-bottom:1rem;">اختر الخطوات التي تتعهد بتطبيقها خلال هذا الأسبوع:</p>
+            <label class="pledge-item"><input type="checkbox" class="p-check"> سكب كمية طعام تناسب حاجتي الفعلية في الصحن.</label>
+            <label class="pledge-item"><input type="checkbox" class="p-check"> فحص الثلاجة وكتابة قائمة تسوق قبل الشراء.</label>
+            <label class="pledge-item"><input type="checkbox" class="p-check"> حفظ بقايا الطعام في علب محكمة وإعادة استخدامها بأمان.</label>
+            <button class="btn btn-gold" style="margin-top:0.8rem;" onclick="submitPledge()">تأكيد التعهد</button>
+            <div id="pledgeMsg" class="pledge-msg"></div>
+        </div>
+    </section>
+
+    <!-- 4. Survey Section -->
+    <section id="survey">
+        <h2 class="sec-title">شارك في قياس الأثر (3 دقائق)</h2>
+        <div class="card" style="text-align:center;">
+            <p style="margin-bottom:1rem;">يساعدنا رأيك في قياس أثر المبادرة وتقديم نتائج موثوقة للدكتورة والمجتمع.</p>
+            <div class="btn-group">
+                <a href="https://forms.google.com" target="_blank" class="btn btn-gold">تعبئة الاستبيان القبلي</a>
+                <a href="https://forms.google.com" target="_blank" class="btn" style="background:var(--navy); color:var(--white);">تعبئة الاستبيان البعدي</a>
+            </div>
+            <p style="font-size:0.85rem; color:var(--muted); margin-top:0.8rem;">(يمكن لمجد استبدال الروابط أعلاه بروابط Google Forms الفعلية قبل النشر على GitHub Pages)</p>
+        </div>
+    </section>
+
+    <!-- 5. Team -->
+    <section>
+        <h2 class="sec-title">فريق المبادرة (7 أعضاء)</h2>
+        <div class="team-list">
+            <div class="member lead">مجد وجدي عليان أبو عاليات (قائد الفريق & IT)</div>
+            <div class="member">ليان عبد القادر (المحتوى العلمي)</div>
+            <div class="member">جود (التصميم والهوية)</div>
+            <div class="member">حلا (إدارة التفاعل)</div>
+            <div class="member">إيمان (قياس الأثر)</div>
+            <div class="member">رنيم (التوثيق والصياغة)</div>
+            <div class="member">محمد فادي (اللوجستيات والمتابعة)</div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    نبض المجتمع: قيمة اللقمة © 2026 | جامعة الشرق الأوسط — مساق الصحة العامة والتغذية | المراجع: FAO • UNEP • FDA / JFDA
+</footer>
+
+<script>
+    function calculateWaste() {
+        const meals = parseFloat(document.getElementById('meals').value) || 0;
+        const cost = parseFloat(document.getElementById('cost').value) || 0;
+        const weeklyCost = meals * cost;
+        const yearlyMeals = meals * 52;
+        const yearlyCost = weeklyCost * 52;
+
+        const res = document.getElementById('result');
+        res.style.display = 'block';
+        res.innerHTML = `
+            تُقدّر خسارتك السنوية بحوالي <strong>${yearlyMeals} وجبة</strong> بقيمة تقارب <strong>${yearlyCost.toFixed(1)} دينار أردني سنوياً</strong>!
+            <br><span style="color:#5F6C7E; font-size:0.95rem;">تقليل الهدر بنسبة 50% فقط يوفر لك ${(yearlyCost / 2).toFixed(1)} دينار سنوياً ويحمي الموارد الغذائية.</span>
+        `;
+    }
+
+    function submitPledge() {
+        const checked = document.querySelectorAll('.p-check:checked').length;
+        const msg = document.getElementById('pledgeMsg');
+        msg.style.display = 'block';
+        if (checked === 0) {
+            msg.style.color = '#B42318';
+            msg.textContent = 'اختر خطوة واحدة على الأقل لتسجيل تعهدك!';
+        } else {
+            msg.style.color = '#1A7F72';
+            msg.textContent = `أحسنت! تم تسجيل تعهدك بـ ${checked} من 3 خطوات عملية لمدة 5 أيام.`;
+        }
+    }
+</script>
+
+</body>
+</html>
